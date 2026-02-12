@@ -6,9 +6,21 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/12 10:40:24 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 11:27:47 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 13:52:07 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
+
+"""Environment helper that reports whether the script runs inside a virtual
+environment and prints guidance for creating/using one.
+
+This small utility inspects the Python runtime and prints helpful messages to
+the console. When run outside a virtual environment it prints instructions to
+create and activate one. When run inside a virtual environment it prints the
+environment name and installation path.
+
+Usage:
+    python construct.py
+"""
 
 import sys
 import os
@@ -16,6 +28,20 @@ import site
 
 
 def main() -> None:
+    """Main entry point.
+
+    Determines whether the current Python process is running inside a virtual
+    environment and prints status and guidance to stdout.
+
+    Behavior:
+        - If running in the global interpreter (no venv): prints instructions
+          for creating and activating a virtual environment.
+        - If running inside a venv: prints the environment name, path and the
+          package installation site.
+
+    Returns:
+        None
+    """
 
     if sys.prefix == sys.base_prefix:
         print("\nMATRIX STATUS: You're still plugged in\n")
