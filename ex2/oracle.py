@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/12 13:53:36 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 14:15:41 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 11:07:23 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -23,7 +23,14 @@ Usage:
 
 import os
 import sys
-from dotenv import load_dotenv
+
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    print("[ERROR] The python-dotenv module is missing.")
+    print("Please install it to access the mainframe: "
+          "pip install python-dotenv")
+    sys.exit(1)
 
 
 def main() -> None:
