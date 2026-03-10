@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/12 11:33:29 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 13:50:09 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 10:52:42 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -25,7 +25,7 @@ import sys
 import importlib
 
 
-def visualize_results(df) -> None:
+def visualize_results(df: object) -> None:
     """Plot and save a figure from a DataFrame.
 
     Args:
@@ -38,13 +38,14 @@ def visualize_results(df) -> None:
     Notes:
         The image file is saved as 'matrix_analysis.png'.
     """
-    import matplotlib.pyplot as plt
+    import matplotlib.pyplot as plt  # type: ignore
 
     print("Generating visualization...\n")
 
     plt.figure(figsize=(10, 6))
 
-    plt.plot(df['Time'], df['Signal_Strength'], label='Neo Signal',
+    plt.plot(df['Time'], df['Signal_Strength'],  # type: ignore
+             label='Neo Signal',
              color='green', alpha=0.7)
 
     plt.title("Matrix System Integrity Analysis")
@@ -59,7 +60,8 @@ def visualize_results(df) -> None:
     print(f"Results saved to: {output_file}")
 
 
-def process_data(time_axis, data):
+def process_data(time_axis: object,
+                 data: object) -> object:
     """Build a ``pandas.DataFrame`` from two arrays.
 
     Args:
@@ -70,7 +72,7 @@ def process_data(time_axis, data):
         pandas.DataFrame: DataFrame with 'Time' and 'Signal_Strength'
             columns.
     """
-    import pandas
+    import pandas  # type: ignore
 
     data_frame = pandas.DataFrame({
         'Time': time_axis,
@@ -96,7 +98,7 @@ def generate_data(n_samples: int) -> tuple:
     Raises:
         ValueError: If ``n_samples`` is not a positive integer.
     """
-    import numpy
+    import numpy  # type: ignore
 
     print(f"Processing {n_samples} data points...")
 
@@ -131,7 +133,7 @@ def check_dependency(package_name: str) -> bool:
         return False
 
 
-def main():
+def main() -> None:
     """Main entry point.
 
     Checks required dependencies, generates and analyzes data, and then
